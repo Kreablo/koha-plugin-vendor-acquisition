@@ -161,12 +161,12 @@ form:invalid .validation-error {
               <h3>Koha:  [% MSG.module_name | html %]: [% MSG.receive_order | html %]</h3>
               [% IF can_configure %]
               <div class="bg-info dialog">
-                <a href="[% configure_url %]"><span class="fa fa-cog"></span> [% MSG.configure | html %]</a>
+                <a href="[% configure_url | html %]"><span class="fa fa-cog"></span> [% MSG.configure | html %]</a>
               </div>
               [% END %]
               [% IF order.continue_url %]
               <div  class="continue-order-url">
-                <a href="[% order.continue_url %]"><span class="fa fa-angle-left fa-large"></span> [% MSG.back_to_vendor | html %]</a>
+                <a href="[% order.continue_url | html %]"><span class="fa fa-angle-left fa-large"></span> [% MSG.back_to_vendor | html %]</a>
               </div>
               [% END %]
               [% IF order.all_errors %]
@@ -280,49 +280,49 @@ form:invalid .validation-error {
                                 <dt>
                                   [% SET id_ = "notforloan-" _ record_item.item_id %]
                                   [% SET name_ = "notforloan-" _ record_item.item_id %]
-                                  <label for="[% id_ %]">[% MSG.notforloan | html %]</label>
+                                  <label for="[% id_ | html %]">[% MSG.notforloan | html %]</label>
                                 </dt>
                                 <dd>[% PROCESS select id=id_ class="" name=name_ list=notforloanav value=record_item.notforloan emptyval=0 valuekey="authorised_value" labelkey="lib" required=0  %]</dd>
                                 <dt>
                                   [% SET id_ = "itemtype-" _ record_item.item_id %]
                                   [% SET name_ = "itemtype-" _ record_item.item_id %]
-                                  <label for="[% id_ %]">[% MSG.itemtype | html %]</label>
+                                  <label for="[% id_ | html %]">[% MSG.itemtype | html %]</label>
                                 </dt>
                                 <dd>[% PROCESS select id=id_ class="" name=name_ list=itemtypes value=record_item.itemtype emptyval=1 emptylabel=MSG.none valuekey="itemtype" labelkey="description" required=1 %]</dd>
                                 <dt>
                                   [% SET id_ = "ccode-" _ record_item.item_id %]
                                   [% SET name_ = "ccode-" _ record_item.item_id %]
-                                  <label for="[% id_ %]">[% MSG.ccode | html %]</label>
+                                  <label for="[% id_ | html %]">[% MSG.ccode | html %]</label>
                                 </dt>
                                 <dd>[% PROCESS select id=id_ class="" name=name_ list=ccodeav value=record_item.ccode emptyval=1 emptylabel=MSG.none valuekey="authorised_value" labelkey="lib" required=0 %]</dd>
                                 <dt>
                                   [% SET id_ = "location-" _ record_item.item_id %]
                                   [% SET name_ = "location-" _ record_item.item_id %]
-                                  <label for="[% id_ %]">[% MSG.location | html %]</label>
+                                  <label for="[% id_ | html %]">[% MSG.location | html %]</label>
                                 </dt>
                                 <dd>[% PROCESS select id=id_ class="" name=name_ list=locav value=record_item.location emptyval=1 emptylabel=MSG.none valuekey="authorised_value" labelkey="lib" required=0 %]</dd>
                                 <dt>
                                   [% SET id_ = "homebranch-" _ record_item.item_id %]
                                   [% SET name_ = "homebranch-" _ record_item.item_id %]
-                                  <label for="[% id_ %]">[% MSG.homebranch | html %]</label>
+                                  <label for="[% id_ | html %]">[% MSG.homebranch | html %]</label>
                                 </dt>
                                 <dd>[% PROCESS select list=branches name=name_ id=id_ class="" value=record_item.homebranch emptyval="1" emptylabel=MSG.none valuekey="branchcode" labelkey="branchname" required=1 %]</dd>
                                 <dt>
                                   [% SET id_ = "holdingbranch-" _ record_item.item_id %]
                                   [% SET name_ = "holdingbranch-" _ record_item.item_id %]
-                                  <label for="[% id_ %]">[% MSG.holdingbranch | html %]</label>
+                                  <label for="[% id_ | html %]">[% MSG.holdingbranch | html %]</label>
                                 </dt>
                                 <dd>[% PROCESS select id=id_ class="" list=branches name=name_ emptyval=1 emptylabel=MSG.none value=record_item.holdingbranch valuekey="branchcode" labelkey="branchname" required=1 %]</dd>
                                 <dt>
                                   [% SET id_ = "itemcallnumber-" _ record_item.item_id %]
                                   [% SET name = "itemcallnumber-" _ record_item.item_id %]
-                                  <label for="[% id_ %]">[% MSG.callnumber | html %]</label>
+                                  <label for="[% id_ | html %]">[% MSG.callnumber | html %]</label>
                                 </dt>
-                                <dd><input id="[% id_ %]" class="form-control" name="[% name %]" type="text" value="[% record_item.itemcallnumber %]"></dd>
+                                <dd><input id="[% id_ | html %]" class="form-control" name="[% name | html %]" type="text" value="[% record_item.itemcallnumber | html %]"></dd>
                                 <dt>
                                   [% SET id_ = "budget_id-" _ record_item.item_id %]
                                   [% SET name = "budget_id-" _ record_item.item_id %]
-                                  <label for="[% id_ %]">[% MSG.itembudget | html %]</label>
+                                  <label for="[% id_ | html %]">[% MSG.itembudget | html %]</label>
                                 </dt>
                                 <dd>[% PROCESS select list=budgets id=id_ class="" name=name value=record_item.budget_id valuekey="budget_id" labelkey="budget_name" emptyval=1 emptylabel=MSG.none required=0 %]</dd>
                               </dl>
@@ -337,14 +337,14 @@ form:invalid .validation-error {
                         <h5>[% MSG.records | html %]</h5>
                         [% SET name_ = "duplicate-biblionumber-" _ record.record_id %]
                         [% SET id_ = "dup-none-" _ record.element_id %]
-                        <label class="duplicate-biblio" for="[% id_ %]"><input id="[% id_ %]" type="radio" class="duplicate-biblio" value="" name="[% name_ %]" [% IF !record.merge_biblionumber %] checked="checked"[% END %]>&nbsp;[% MSG.do_not_use_existing %]</label>
+                        <label class="duplicate-biblio" for="[% id_ | html %]"><input id="[% id_ | html %]" type="radio" class="duplicate-biblio" value="" name="[% name_ | html %]" [% IF !record.merge_biblionumber %] checked="checked"[% END %]>&nbsp;[% MSG.do_not_use_existing %]</label>
                         <h6>[% MSG.duplicates | html %]</h6>
                         [% FOREACH duplicate IN record.duplicates %]
                         <div class="row">
                           <div class="col-xs-12">
                             <hr>
                             [% SET id_ = "dup-" _ duplicate.biblionumber _ "-" _ record.element_id %]
-                            <label class="duplicate-biblio" for="[% id_ %]"><input class="duplicate-biblio" id="[% id_ %]" type="radio" value="[% duplicate.biblionumber %]" name="[% name_ %]"[% IF record.merge_biblionumber == duplicate.biblionumber %] checked="checked"[% END %]>&nbsp;<div class="duplicate-biblio-container">[% duplicate.record_display  %]</div></label>
+                            <label class="duplicate-biblio" for="[% id_ | html %]"><input class="duplicate-biblio" id="[% id_ | html %]" type="radio" value="[% duplicate.biblionumber | html %]" name="[% name_ | html %]"[% IF record.merge_biblionumber == duplicate.biblionumber %] checked="checked"[% END %]>&nbsp;<div class="duplicate-biblio-container">[% duplicate.record_display  %]</div></label>
                           </div>
                         </div>
                         [% END %]
