@@ -28,7 +28,7 @@
     <div class="col-sm-10 col-sm-push-2">
       <main>
         <h3>Koha:  [% MSG.module_name %]: [% MSG.send_test_data %]</h3>
-        <form method="POST" action="[% receive_url %]">
+        <form method="POST" action="[% receive_url | html %]">
           <input type="submit" value="[% MSG.demo_submit_data %]" >
           <dl>
             <dt><label for="order">Order</label></dt>
