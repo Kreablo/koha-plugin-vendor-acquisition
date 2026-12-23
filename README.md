@@ -146,3 +146,11 @@ the language code of the target language with the filename extension
 '.inc'. For instance
 'src/Koha/Plugin/VendorAcquisition/i18n/sv-SE.inc'.  Edit the new file
 to translate the texts within the quotation marks.
+
+## Tests
+
+    prove -v t/
+
+`t/template-conventions.t` checks the templates statically and runs
+anywhere.  `t/00-load.t` needs a Koha environment (such as
+koha-testing-docker) and is skipped without one.
