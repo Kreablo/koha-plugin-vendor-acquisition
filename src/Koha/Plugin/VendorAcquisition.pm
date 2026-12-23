@@ -570,7 +570,7 @@ sub configure {
         my @default_values = ();
 
         for (my $i = 0; $i < scalar(@dv_customer_id); $i++) {
-            last if $i >= scalar(@dv_homebranch) || $i >= scalar(@dv_holdingbranch) || $i >= scalar(@dv_location) || $i > scalar(@dv_notforloan) || $i > scalar(@dv_itemtype) || $i > scalar(@dv_ccode) || $i > scalar(@dv_budget_id) ;
+            last if $i >= scalar(@dv_homebranch) || $i >= scalar(@dv_holdingbranch) || $i >= scalar(@dv_location) || $i >= scalar(@dv_notforloan) || $i >= scalar(@dv_itemtype) || $i >= scalar(@dv_ccode) || $i >= scalar(@dv_budget_id) ;
             $default_values{$dv_customer_id[$i]} = {
                 customer_id => $dv_customer_id[$i],
                 homebranch => $dv_homebranch[$i],
@@ -836,7 +836,7 @@ sub vendor_order_receive {
             my $logger = Koha::Logger->get;
 
             $logger->warn('Invalid security token.  cgi->param: "' . $cgi->param('token') . '" url_param: "' . $cgi->url_param('token') . '" token: "' . $token . '"');
-            $order->{errors} = ('Invalid security token.');
+            $order->{errors} = ['Invalid security token.'];
         }
 
         if ($token_success && $order && (!defined $order->{errors} || !@{$order->{errors}}) && $order->valid) {

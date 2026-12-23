@@ -246,7 +246,7 @@ sub validate {
     $self->{vendor} = $self->data('Vendor');
     $self->{invoice_number} = $self->data('OrderInvoiceNumber');
     $self->{api_version} = $self->data('OrderAPIVersion');
-    $self->{continue_url} = $self->data('ContinueOrderingReturnURL');
+    $self->{continue_url} = _http_url($self->data('ContinueOrderingReturnURL'));
 
     $self->load_order_id;
 
@@ -468,7 +468,7 @@ sub load {
         $self->{invoice_number} = $row->{invoice_number};
         $self->{customer_number} = $row->{customer_number};
         $self->{api_version} = $row->{api_version};
-        $self->{continue_url} = $row->{continue_url};
+        $self->{continue_url} = _http_url($row->{continue_url});
         $self->{vendor} = $row->{vendor};
         $self->{when_ordered} = dt_from_string($row->{when_ordered}, 'sql');
         $self->{order_note} = $row->{order_note};
@@ -812,6 +812,14 @@ sub _warn {
     }
 
     $logger->warn($msg);
+}
+
+# The vendor supplies the return URL and it is rendered as a link, so only
+# accept http(s) URLs (not, for instance, javascript: ones).
+sub _http_url {
+    my ($url) = @_;
+
+    return (defined $url && $url =~ m{\Ahttps?://}i) ? $url : undef;
 }
 
 sub errors {
